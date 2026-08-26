@@ -17,3 +17,6 @@
 - Order of the Routes matter a lot
 - Install Postman app and Make a workspace/collections > test API call
 - Write logic to handle GET ,POST ,PATCH, DELETE, API calls and test them on Postman
+- Use of regex in routes /a /.*fly$/
+- Reading the query params in routes
+- Reading the dynamic routes
