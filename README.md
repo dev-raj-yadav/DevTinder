@@ -1,0 +1,19 @@
+- Create Repository
+- Intialize the repository
+- node_modules, package.json, package-lock.json
+- Install express
+- Create Server
+- Listen to Port 7777
+- Write Request handlers for /test , /hello
+- Install nodemon and update scripts inside package.json
+- What is the use "-g" while npm installs
+- Difference Between Caret and Tilde(^ vs ~)
+
+- Initalize git
+- gitignore
+- Create a remote repo on github
+- Push all code to remote origin
+- Play with routes and route extensions ex  ./hello , /  , /hello/2, /xyz
+- Order of the Routes matter a lot
+- Install Postman app and Make a workspace/collections > test API call
+- Write logic to handle GET ,POST ,PATCH, DELETE, API calls and test them on Postman
