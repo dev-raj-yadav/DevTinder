@@ -1,27 +1,23 @@
 const express=require("express");
-const {adminAuth,userAuth}=require("./middlewares/auth");
 
 const app=express();
+app.get("/getUserData",(req,res)=>{
+    //logic of Db call and get User Data
+    try{
+    throw new Error("Dvndfkgndk");
+        res.send("User Data Snet")
+    }
+    catch(err){
+        res.status(500).send("Some error contatcnt support team  ") 
+    }
 
-app.use("/admin",adminAuth)
-app.use("/user",userAuth,(req,res)=>{
-    res.send("Data sent"); 
-});
-
-
-app.get("/admin/getAllData",(req,res,next)=>{
-    //Logic of checking  the request is authorized
-   res.send("Sent All Date")
 })
 
-app.get("/admin/deleteAllData",(req,res)=>{
-    //Logic of Deleting the data
-    res.send("Deleted All Data");
+app.use("/",(err,req,res,next)=>{
+    if(err){
+        res.status(401).send("Something went wrong")
+    }
 })
-
-
-
-
 
 app.listen(8080,()=>{
     console.log(`App is Listening on port ${8080}`)

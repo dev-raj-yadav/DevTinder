@@ -27,5 +27,6 @@
 - what is Middleware and why do we need it
 - How express js basically handles requests behind the scenes
 - Difference btw app.use and app.get
-- Wrtie a dummy auth middleware for admin
+- Write a dummy auth middleware for admin
 - Write a dummy auth middleware for all user routes , excpet /user/login
+- Error Handling using app.use("/",(err,req,res,next)=>{}) always in bottom of code
