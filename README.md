@@ -21,4 +21,11 @@
 - Reading the query params in routes
 - Reading the dynamic routes
 
---
+- Handling Mupltiple Route Handler - PLay with the code
+- next()
+- app.use("/route",rH,[rH2,rh3,[rh4,rh5]]);
+- what is Middleware and why do we need it
+- How express js basically handles requests behind the scenes
+- Difference btw app.use and app.get
+- Wrtie a dummy auth middleware for admin
+- Write a dummy auth middleware for all user routes , excpet /user/login
