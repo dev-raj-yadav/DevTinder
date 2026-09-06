@@ -2,14 +2,17 @@ const express=require("express");
 
 const app=express();
 
-app.get("/users/:id",(req,res)=>{
-    console.log(req.params);
-    res.send({firstName:"Dev",lastName:"Raj"});
-})
-
-
-
-
-app.listen(3000,()=>{
-    console.log("Server is listetning")
+app.use("/users",[(req,res,next)=>{
+console.log("1st req")
+next()
+},(req,res,next)=>{
+    console.log("2nd req")
+    next();
+}],(req,res,next)=>{
+    console.log("3rd req"); 
+    next();
+}
+)
+app.listen(8080,()=>{
+    console.log(`App is Listening on port ${8080}`)
 })
