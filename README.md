@@ -29,4 +29,12 @@
 - Difference btw app.use and app.get
 - Write a dummy auth middleware for admin
 - Write a dummy auth middleware for all user routes , excpet /user/login
-- Error Handling using app.use("/",(err,req,res,next)=>{}) always in bottom of code
+- Error Handling using app.use("/",(err,req,res,next)=>{}) always in bottom of code  
+
+- Create A free Cluster on Mongo DB Official website (Mongo Atlas)
+- Install Mongoose library
+- Connect your application to the Database "Connection-url"/devTinder
+- Call the connectDB function and connect to database before starting application on 7777 
+- Create u UserSchema & UserModel
+- Create a post signup api call  to add data to database
+- Push some documents using APIs calls from postman
