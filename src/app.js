@@ -3,18 +3,12 @@ const express=require("express");
 const connectDB=require("./config/database.js")
 const app=express();
 const User=require("./model/user.js");
-
+app.use(express.json());
 
 app.post("/signup",async (req,res)=>{
-    const userObj={
-        firstName:"Sachin",
-        lastName:"Tendulkar",
-        emailId:"Sachin10@gmail.com",
-        password:"sachin9262" ,
-        _id:"101010101010101010101010",
-
-    }
-    const user=new User(userObj);
+    
+   
+     const user=new User(req.body);
     try{
     await user.save(); 
     res.send("User Added SUccessfully");

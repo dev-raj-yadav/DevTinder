@@ -38,3 +38,7 @@
 - Create u UserSchema & UserModel
 - Create a post signup api call  to add data to database
 - Push some documents using APIs calls from postman
+
+- JS object and JSON
+- Add the express.jjson middleware to your app
+- Make your signup API dyanmic to receive data from the enduser 
