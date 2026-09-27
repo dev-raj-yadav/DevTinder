@@ -4,7 +4,7 @@
   "description": "Tinder for Developers",
   
   "scripts": {
-    "start": "node src/app.js",
+    "start": "nodemon src/app.js",
     "dev": "nodemon src/app.js"
   },
   "keywords": [

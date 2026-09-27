@@ -42,3 +42,6 @@
 - JS object and JSON
 - Add the express.jjson middleware to your app
 - Make your signup API dyanmic to receive data from the enduser 
+- User.findOne with Duplicate email ids, which obj will be returned
+- API Get user by email
+- API - Feed - GET /feed -get all the users form the databases
