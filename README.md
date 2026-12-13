@@ -45,3 +45,9 @@
 - User.findOne with Duplicate email ids, which obj will be returned
 - API Get user by email
 - API - Feed - GET /feed -get all the users form the databases
+- Create a delete user API
+- Difference between patch and put
+- API -Update a user
+- Explore the Mongoose Documentaion
+- What are eoptions in a Model.FindOneANdUpdate method , explore more about it
+- API -Update the user with email id

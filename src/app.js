@@ -37,25 +37,34 @@ app.get("/feed", async (req, res) => {
     const users = await User.find({});
     res.send(users);
   } catch (err) {
+    consoe.log(err)
     res.status(400).send("Somethig went wrong");
   }
 });
 
-//findOne
-app.get("/feedone", async (req, res) => {
-  const userEmail = req.body.emailId;
-  try {
-    const users = await User.findOne({ emailId: userEmail });
 
-    if (!users) {
-      res.status(400).send("There some error");
-    } else {
-      res.send(users);
+
+app.delete("/user",async(req,res)=>{
+      const userId=req.body.userId;
+      try{
+        const users=await User.findByIAndDelete(userId) 
+        res.send("User deleted successfully");
+      }catch(err){
+        res.status(400).send("Error in deleting")
+      }
+})
+
+app.patch("/user",async (req,res)=>{
+  const userId=req.body.userId;
+    const data=req.body;
+    try{
+    const user=  await User.findByIdAndUpdate({_id:userId},data,{returnDocument:"before"});
+    console.log(user)
+      res.send("User Updated successfully");
+    }catch(err){
+      res.status(400).send("Something went wrong on updating")
     }
-  } catch (err) {
-    res.status(404).send("some error came");
-  }
-});
+})
 
 connectDB()
   .then(() => {
