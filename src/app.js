@@ -37,34 +37,45 @@ app.get("/feed", async (req, res) => {
     const users = await User.find({});
     res.send(users);
   } catch (err) {
-    consoe.log(err)
+    consoe.log(err);
     res.status(400).send("Somethig went wrong");
   }
 });
 
+app.delete("/user", async (req, res) => {
+  const userId = req.body.userId;
+  try {
+    const users = await User.findByIAndDelete(userId);
+    res.send("User deleted successfully");
+  } catch (err) {
+    res.status(400).send("Error in deleting");
+  }
+});
 
+app.patch("/user", async (req, res) => {
+  const userId = req.body.userId;
+  const data = req.body;
+  try {
+    const user = await User.findByIdAndUpdate( userId , data, {
+      returnDocument: "before",runValidators:true,
+    });
+    console.log(user);
+    res.send("User Updated successfully");
+  } catch (err) {
+     console.log(err)
+    res.status(400).send("Something went wrong on updating");
+  }
+});
 
-app.delete("/user",async(req,res)=>{
-      const userId=req.body.userId;
-      try{
-        const users=await User.findByIAndDelete(userId) 
-        res.send("User deleted successfully");
-      }catch(err){
-        res.status(400).send("Error in deleting")
-      }
-})
-
-app.patch("/user",async (req,res)=>{
-  const userId=req.body.userId;
-    const data=req.body;
-    try{
-    const user=  await User.findByIdAndUpdate({_id:userId},data,{returnDocument:"before"});
-    console.log(user)
-      res.send("User Updated successfully");
-    }catch(err){
-      res.status(400).send("Something went wrong on updating")
-    }
-})
+app.get("/check", async (req, res) => {
+  try {
+    const indexes = await User.collection.indexes();
+    res.json(indexes);
+  } catch (err) {
+    console.log(err);
+    res.status(500).send(err.message);
+  }
+});
 
 connectDB()
   .then(() => {
