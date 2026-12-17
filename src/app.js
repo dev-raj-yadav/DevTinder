@@ -4,17 +4,53 @@ const connectDB = require("./config/database.js");
 const app = express();
 const User = require("./model/user.js");
 app.use(express.json());
+const {isValidData}=require("./utils/validator.js")
+const bcrypt=require("bcrypt")
+
 
 //singup
 app.post("/signup", async (req, res) => {
-  const user = new User(req.body);
+
   try {
+     const {firstName,lastName,emailId,password}=req.body;
+ 
+    //validate the data
+    isValidData(req);
+    //encrypting the passwprd
+    const hashPassword=await bcrypt.hash(password,10)
+     const user = new User({
+    firstName,
+    lastName,
+    emailId,
+    password:hashPassword,
+  }
+  );console.log(hashPassword)
     await user.save();
-    res.send("User Added SUccessfully");
+    res.send("User Added Successfully");
   } catch (err) {
     res.status(400).send("Error saving the user:" + err.message);
   }
 });
+
+//login
+app.post("/login",async(req,res)=>{
+  try{
+    const {emailId,password}=req.body;
+    const user=await User.findOne({emailId:emailId})
+    if(!user){
+      throw new Error("User Not Found")
+    }
+    const isPasswordValid=await bcrypt.compare(password,user.password)
+    if(!isPasswordValid){
+      res.send("Invalid Creditnals")
+    }else{
+      res.send("Login Successfully")
+    }
+
+  }catch(err){
+    throw new Error('Invalid Credintials')
+  }
+})
 
 // GET user by email
 app.get("/user", async (req, res) => {
@@ -52,10 +88,20 @@ app.delete("/user", async (req, res) => {
   }
 });
 
-app.patch("/user", async (req, res) => {
-  const userId = req.body.userId;
+app.patch("/user/:userId", async (req, res) => {
+  const userId = req.params.userId;
   const data = req.body;
   try {
+    const ALLOWED_UPDATES = ["firstName", "lastName", "age", "gender", "photoUrl"];
+
+const isALLOWED_UPDATES = Object.keys(req.body).every((k) =>
+  ALLOWED_UPDATES.includes(k)
+);
+if(!isALLOWED_UPDATES){
+  res.status(400).send("Updates not allowed")
+}
+
+    
     const user = await User.findByIdAndUpdate( userId , data, {
       returnDocument: "before",runValidators:true,
     });

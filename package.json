@@ -2,7 +2,6 @@
   "name": "devtinder",
   "version": "1.0.0",
   "description": "Tinder for Developers",
-  
   "scripts": {
     "start": "nodemon src/app.js",
     "dev": "nodemon src/app.js"
@@ -16,7 +15,9 @@
   "author": "\"Dev Raj\"",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "express": "^5.2.1",
-    "mongoose": "^9.10.0"
+    "mongoose": "^9.10.0",
+    "validator": "^13.15.35"
   }
 }

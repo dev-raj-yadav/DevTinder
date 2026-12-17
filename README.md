@@ -51,3 +51,21 @@
 - Explore the Mongoose Documentaion
 - What are eoptions in a Model.FindOneANdUpdate method , explore more about it
 - API -Update the user with email id
+- Explore the Mongoose Documentation for Model methods
+- Add required,  unique , lowercase ,min ,minlength, trim
+-Add default
+- Create a custom valdiate function for gender
+-Improve the DB scheme - PUT all appropriate validations on each field in Schema
+- Add timestamps to the userSchema
+- Add API level validation on Patch request & SignUp post api
+- Add API validation for each field 
+- DATA Sanitiizing - Add API validaition for each field
+- Install Validator
+- Explore Use Validator function and use validator funciton for password ,email,photoUrl
+-NEVER TRUST req.body
+
+-Validate data in Signup API
+-Install bcrypt package
+-Create PasswordHash using bcrypt.hash & save the user is excrupted password
+Create Login page
+- Compare passwords and throw error if emails or passwords is invlaid
