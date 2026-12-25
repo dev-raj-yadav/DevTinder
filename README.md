@@ -69,3 +69,15 @@
 -Create PasswordHash using bcrypt.hash & save the user is excrupted password
 Create Login page
 - Compare passwords and throw error if emails or passwords is invlaid
+
+-Install cookie parser
+- just send a dummy cookie to user
+- create Get /profile API and check if you get the cookie back
+- Install jsonwebtoken 
+- In login API, after email and password validationm, create a JWT token and send it yo user in cookies
+- read the cookies insdie your porfile API and find the logged in user
+- UserAuth MiddleWare
+- Add The UserAuth Middle ware in profile API and a new SendConnection API
+- Set the Expiry of JWT token and cookies to 7 days 
+- Create userSchema method to get JWT()
+- Create userSchema method to validate the passwordHash

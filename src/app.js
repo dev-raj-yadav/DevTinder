@@ -1,11 +1,14 @@
 const express = require("express");
-
+const cookieParser=require("cookie-parser")
 const connectDB = require("./config/database.js");
 const app = express();
 const User = require("./model/user.js");
 app.use(express.json());
+const jwt=require("jsonwebtoken")
 const {isValidData}=require("./utils/validator.js")
 const bcrypt=require("bcrypt")
+app.use(cookieParser())
+const userAuth=require("./middlewares/auth.js")
 
 
 //singup
@@ -24,7 +27,8 @@ app.post("/signup", async (req, res) => {
     emailId,
     password:hashPassword,
   }
-  );console.log(hashPassword)
+  );
+
     await user.save();
     res.send("User Added Successfully");
   } catch (err) {
@@ -35,23 +39,39 @@ app.post("/signup", async (req, res) => {
 //login
 app.post("/login",async(req,res)=>{
   try{
+    //get the email and pass
     const {emailId,password}=req.body;
+    //checking whether the email exist or not
     const user=await User.findOne({emailId:emailId})
     if(!user){
       throw new Error("User Not Found")
     }
-    const isPasswordValid=await bcrypt.compare(password,user.password)
+    //if email exisit then validating the password
+    const isPasswordValid=await user.validatePassword(password);
     if(!isPasswordValid){
-      res.send("Invalid Creditnals")
-    }else{
-      res.send("Login Successfully")
+      throw new Error("Invalid Credintials")
     }
+    //create a JWT token
+   const token=await  user.getJWT();
+    //Add the token to cookie and send the repsone back to user
+    res.cookie("token",token,{expires : new Date(Date.now()+8*3600000)});
+    res.send("Login Successfully")
 
-  }catch(err){
-    throw new Error('Invalid Credintials')
+  }catch (err) {
+    res.status(400).send("Error Logging the user:" + err.message);
   }
 })
 
+//GEt profile
+app.get("/profile",userAuth,async(req,res)=>{
+  try{
+    const {user}=req
+  res.send(user);
+
+  }catch (err) {
+    res.status(400).send("Error Getting the User Profile:" + err.message);
+  }
+})
 // GET user by email
 app.get("/user", async (req, res) => {
   const Useremail = req.body.emailId;
