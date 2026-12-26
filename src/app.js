@@ -9,69 +9,21 @@ const {isValidData}=require("./utils/validator.js")
 const bcrypt=require("bcrypt")
 app.use(cookieParser())
 const userAuth=require("./middlewares/auth.js")
+const authRouter=require("./routes/auth.js")
+const profileRouter=require("./routes/profile.js")
+const requestRouter=require("./routes/request.js")
 
 
-//singup
-app.post("/signup", async (req, res) => {
-
-  try {
-     const {firstName,lastName,emailId,password}=req.body;
- 
-    //validate the data
-    isValidData(req);
-    //encrypting the passwprd
-    const hashPassword=await bcrypt.hash(password,10)
-     const user = new User({
-    firstName,
-    lastName,
-    emailId,
-    password:hashPassword,
-  }
-  );
-
-    await user.save();
-    res.send("User Added Successfully");
-  } catch (err) {
-    res.status(400).send("Error saving the user:" + err.message);
-  }
-});
-
+//signup
 //login
-app.post("/login",async(req,res)=>{
-  try{
-    //get the email and pass
-    const {emailId,password}=req.body;
-    //checking whether the email exist or not
-    const user=await User.findOne({emailId:emailId})
-    if(!user){
-      throw new Error("User Not Found")
-    }
-    //if email exisit then validating the password
-    const isPasswordValid=await user.validatePassword(password);
-    if(!isPasswordValid){
-      throw new Error("Invalid Credintials")
-    }
-    //create a JWT token
-   const token=await  user.getJWT();
-    //Add the token to cookie and send the repsone back to user
-    res.cookie("token",token,{expires : new Date(Date.now()+8*3600000)});
-    res.send("Login Successfully")
 
-  }catch (err) {
-    res.status(400).send("Error Logging the user:" + err.message);
-  }
-})
-
+app.use("/",authRouter);
 //GEt profile
-app.get("/profile",userAuth,async(req,res)=>{
-  try{
-    const {user}=req
-  res.send(user);
+app.use("/",profileRouter);
 
-  }catch (err) {
-    res.status(400).send("Error Getting the User Profile:" + err.message);
-  }
-})
+//connection reuqest router
+app.use("/",requestRouter)
+
 // GET user by email
 app.get("/user", async (req, res) => {
   const Useremail = req.body.emailId;

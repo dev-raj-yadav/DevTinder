@@ -81,3 +81,11 @@ Create Login page
 - Set the Expiry of JWT token and cookies to 7 days 
 - Create userSchema method to get JWT()
 - Create userSchema method to validate the passwordHash
+
+- Explore the Tinder APIs  
+- Create a list of all APIs in DevTinder
+- Group Multiples routes under resective routers
+- Explore and Read documentaion for express.Router
+- Create routes folder for manging auth , Profile , request routers 
+- create authRouters , profileRouter , requestRouter
+- Import these routers in app.js
