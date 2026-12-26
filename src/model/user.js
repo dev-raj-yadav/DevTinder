@@ -47,6 +47,16 @@ const userSchema = new mongoose.Schema({
   about: {
     type: String,
     default: "About Section"
+  },
+  photoUrl:{
+    type:String,
+    
+    defualt:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTh1pLlmnu9qHOG3fyLc3uTB7VpCbi5a6F0CxzgaEPBzQ&s=10",
+    validate(value){
+      if(!validator.isURL(value)){
+        throw new Error('Invalid Photo URL: '+value)
+      }
+    }
   }
 }, { timestamps: true });
 

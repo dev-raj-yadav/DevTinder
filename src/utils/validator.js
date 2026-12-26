@@ -17,6 +17,14 @@ const isValidData=(req)=>{
     
 }
 
+const validateEditProfileData=(req)=>{
+    
+    const allowedUpdates=["firstName","lastName","skills","gender","age","photoUrl"]
+    const isEditAllowed=Object.keys(req.body).every((field)=> allowedUpdates.includes(field));
+    return isEditAllowed
+}
+
 module.exports={
-    isValidData
+    isValidData,
+    validateEditProfileData
 }

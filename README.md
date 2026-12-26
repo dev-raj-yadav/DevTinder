@@ -89,3 +89,7 @@ Create Login page
 - Create routes folder for manging auth , Profile , request routers 
 - create authRouters , profileRouter , requestRouter
 - Import these routers in app.js
+- Create POST /logout API
+- Create PATCH /profile/edit
+- Create PATCH /profile/password API => forgot passwrod API
+- Make you validate all Data in every POST , PATCH APIs
