@@ -93,3 +93,14 @@ Create Login page
 - Create PATCH /profile/edit
 - Create PATCH /profile/password API => forgot passwrod API
 - Make you validate all Data in every POST , PATCH APIs
+
+-Create a Connection Request Schema
+- Send Connection Reqeust API
+- Proper Validation of Data
+- Think About All Corner Cases
+- $or Query  $and Query
+- schema.pre("save") function
+-Read more About the indexes in MongoDb
+- why do we need index in DB
+- What is the Advantage and disadvantage of creating 
+- Read this article  about compounf index
